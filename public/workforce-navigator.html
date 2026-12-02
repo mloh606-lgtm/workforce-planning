@@ -710,11 +710,13 @@ updateControls();
 })();</script><noscript><div style="position:fixed;inset:0;background:#fff;color:#182e40;padding:36px;z-index:999999;font:20px Arial">This interactive simulator needs JavaScript. Save the HTML file and open it in Safari, Chrome or Edge, rather than a file preview.</div></noscript><style>
 #presentationFullscreen{position:fixed;right:12px;bottom:12px;z-index:2147483646;display:flex;align-items:center;gap:6px;padding:8px 12px;border:1px solid #829a9e;border-radius:9px;background:#183c4b;color:#fff;font:700 12px system-ui,sans-serif;box-shadow:0 2px 8px #0003;cursor:pointer}
 #presentationFullscreen:hover{background:#286073}#presentationFullscreen:focus-visible{outline:3px solid #ffc75b;outline-offset:3px}
-@media print{#presentationFullscreen{display:none!important}}
+#presentationPortal{position:fixed;right:12px;bottom:54px;z-index:2147483646;padding:8px 12px;border:1px solid #829a9e;border-radius:9px;background:#183c4b;color:#fff;font:700 12px system-ui,sans-serif;box-shadow:0 2px 8px #0003;cursor:pointer}#presentationPortal:hover{background:#286073}#presentationPortal:focus-visible{outline:3px solid #ffc75b;outline-offset:3px}
+@media print{#presentationFullscreen,#presentationPortal{display:none!important}}
 </style><script>
 (function(){
 const doc=document, root=doc.documentElement;
 const button=doc.createElement('button');button.id='presentationFullscreen';button.type='button';button.setAttribute('aria-label','Enter full screen');button.title='Hide browser address bar for presentation';doc.body.appendChild(button);
+const portal=doc.createElement('button');portal.id='presentationPortal';portal.type='button';portal.textContent='⌂ Return to portal';portal.title='Return to Workforce Planning Studio';portal.addEventListener('click',()=>{if(!window.confirm('Return to the portal? Your current simulation will be closed.'))return;location.href='https://workforce-planning.mloh606.workers.dev/';});doc.body.appendChild(portal);
 const active=()=>Boolean(doc.fullscreenElement||doc.webkitFullscreenElement||doc.webkitIsFullScreen);
 function refresh(){const on=active();button.textContent=on?'⤡ Exit full screen':'⛶ Full screen';button.setAttribute('aria-label',on?'Exit full screen':'Enter full screen');button.setAttribute('aria-pressed',String(on));}
 function fallback(){alert('Browser full screen is unavailable here. On a Mac, use Control + Command + F to enter or exit browser full screen. In Safari, you can also turn off View > Always Show Toolbar in Full Screen if the address bar remains visible.');}
