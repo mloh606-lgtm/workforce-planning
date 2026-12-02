@@ -576,7 +576,7 @@ $('closeBus86').onclick=()=>{$('busPanel86').hidden=true;};
 
 initGraphs();renderAll();updateScenarioChip();
 /* BUS_TRANSFER_BOOTSTRAP */
-(function(){if(!location.hash.startsWith('#bus-plan='))return;try{const payload=JSON.parse(decodeURIComponent(location.hash.slice(10)));if(payload.schema!=='magic-hr-bus-plan/1')throw Error('Invalid Bus plan');importBus86(payload);history.replaceState(null,'',location.pathname+location.search);}catch(e){alert('Could not import Bus plan: '+e.message);}})();
+(function(){if(!location.hash.startsWith('#bus-plan=')){state=defaultState();state.year=0;renderAll();updateScenarioChip();return;}try{const payload=JSON.parse(decodeURIComponent(location.hash.slice(10)));if(payload.schema!=='magic-hr-bus-plan/1')throw Error('Invalid Bus plan');importBus86(payload);history.replaceState(null,'',location.pathname+location.search);}catch(e){alert('Could not import Bus plan: '+e.message);}})();
 
 function healthReport87(records=trace, cfg=state){
  const y=Math.min(12,Math.max(3,Number(cfg.horizon)||6)), r=records[y], first=records[0], periods=records.slice(1,y+1), n=cfg.levels.length, rows=[];
@@ -707,4 +707,18 @@ window.reference25=()=>ref;renderAll();
 const fast=$('fastRun26'),update=updateControls;updateControls=function(){update();fast.disabled=state.year>=horizon()&&!busy&&!auto&&!stepState;};
 fast.onclick=function(){try{if(busy||auto||stepState||paused)stopMotion();trace=simulate();state.year=horizon();liveView=null;stepState=null;inTransit=null;auto=false;busy=false;successionOpen=false;renderAll();setPhase('✓','Simulation complete','Review the final workforce results, then press View final management report.');}catch(e){setPhase('⚠','Could not complete simulation',String(e.message||e));console.error(e);}};
 updateControls();
-})();</script><noscript><div style="position:fixed;inset:0;background:#fff;color:#182e40;padding:36px;z-index:999999;font:20px Arial">This interactive simulator needs JavaScript. Save the HTML file and open it in Safari, Chrome or Edge, rather than a file preview.</div></noscript></body></html>
+})();</script><noscript><div style="position:fixed;inset:0;background:#fff;color:#182e40;padding:36px;z-index:999999;font:20px Arial">This interactive simulator needs JavaScript. Save the HTML file and open it in Safari, Chrome or Edge, rather than a file preview.</div></noscript><style>
+#presentationFullscreen{position:fixed;right:12px;bottom:12px;z-index:2147483646;display:flex;align-items:center;gap:6px;padding:8px 12px;border:1px solid #829a9e;border-radius:9px;background:#183c4b;color:#fff;font:700 12px system-ui,sans-serif;box-shadow:0 2px 8px #0003;cursor:pointer}
+#presentationFullscreen:hover{background:#286073}#presentationFullscreen:focus-visible{outline:3px solid #ffc75b;outline-offset:3px}
+@media print{#presentationFullscreen{display:none!important}}
+</style><script>
+(function(){
+const doc=document, root=doc.documentElement;
+const button=doc.createElement('button');button.id='presentationFullscreen';button.type='button';button.setAttribute('aria-label','Enter full screen');button.title='Hide browser address bar for presentation';doc.body.appendChild(button);
+const active=()=>Boolean(doc.fullscreenElement||doc.webkitFullscreenElement||doc.webkitIsFullScreen);
+function refresh(){const on=active();button.textContent=on?'⤡ Exit full screen':'⛶ Full screen';button.setAttribute('aria-label',on?'Exit full screen':'Enter full screen');button.setAttribute('aria-pressed',String(on));}
+function fallback(){alert('Browser full screen is unavailable here. On a Mac, use Control + Command + F to enter or exit browser full screen. In Safari, you can also turn off View > Always Show Toolbar in Full Screen if the address bar remains visible.');}
+button.addEventListener('click',async()=>{try{if(active()){const exit=doc.exitFullscreen||doc.webkitExitFullscreen||doc.webkitCancelFullScreen;if(!exit){fallback();return;}await exit.call(doc);}else{const enter=root.requestFullscreen||root.webkitRequestFullscreen||root.webkitRequestFullScreen;if(!enter){fallback();return;}await enter.call(root);}refresh();}catch(e){fallback();}});
+doc.addEventListener('fullscreenchange',refresh);doc.addEventListener('webkitfullscreenchange',refresh);refresh();
+})();
+</script></body></html>
